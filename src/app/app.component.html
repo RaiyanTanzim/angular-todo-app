@@ -1,0 +1,38 @@
+<app-header></app-header>
+<!-- <main>
+  <ul id="users">
+    @for ( user of users; track user.id ){
+    <li>
+      <app-user [user]="user" (select)="onSelectUser($event)"></app-user>
+    </li>
+    }
+  </ul>
+
+  @if (selectedUser) {
+  <app-tasks [name]="selectedUser.name"></app-tasks>
+  } @else {
+  <p id="fallback">No User Is Selected</p>
+  }
+</main> -->
+
+<!-- legacy for & if-->
+<main>
+  <ul id="users">
+    <li *ngFor="let user of users">
+      <app-user
+        [user]="user"
+        (select)="onSelectUser($event)"
+        [selected]="selectedUserId === user.id"
+      ></app-user>
+    </li>
+  </ul>
+
+  <app-tasks
+    *ngIf="selectedUser; else noSelectedUser"
+    [name]="selectedUser.name"
+    [userId]="selectedUser.id"
+  ></app-tasks>
+  <ng-template #noSelectedUser>
+    <p id="fallback">No User Is Selected</p>
+  </ng-template>
+</main>
